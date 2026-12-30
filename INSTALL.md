@@ -1,4 +1,4 @@
-# DeepSeek Speedup 0.4.0
+# DeepSeek Speedup 0.4.1
 
 需要 Node.js ≥ 22.18 和已配置 DeepSeek Flash 的 Claude Code。插件不提供模型或密钥，无需安装开发依赖或构建。
 

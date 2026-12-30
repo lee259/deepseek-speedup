@@ -393,7 +393,7 @@ function recover(lock) {
 function acquire(lock) {
   const token = process.pid + "-" + randomUUID();
   const staging = lock + "." + token;
-  const deadline = performance.now() + 100;
+  const deadline = performance.now() + 750;
   try {
     fs4.mkdirSync(staging, { mode: 448 });
     fs4.writeFileSync(path3.join(staging, token), "", { flag: "wx", mode: 384 });
@@ -402,12 +402,13 @@ function acquire(lock) {
       if (!fs4.existsSync(lock) || recover(lock)) {
         try {
           fs4.renameSync(staging, lock);
-          return path3.join(lock, token);
-        } catch {
-          if (!fs4.existsSync(lock)) return;
+          return token;
+        } catch (error) {
+          const code = error.code;
+          if (code !== "ENOTEMPTY" && code !== "EEXIST") return;
         }
       }
-      Atomics.wait(wait, 0, 0, 5);
+      Atomics.wait(wait, 0, 0, 1 + Math.floor(Math.random() * 5));
     } while (performance.now() < deadline);
   } catch {
   } finally {
@@ -416,8 +417,8 @@ function acquire(lock) {
 }
 function withSession(sid, run) {
   const lock = statePathFor(sid) + ".lock";
-  const marker = acquire(lock);
-  if (!marker) return;
+  const token = acquire(lock);
+  if (!token) return;
   try {
     const state = loadState(sid);
     const before = JSON.stringify(state);
@@ -425,8 +426,10 @@ function withSession(sid, run) {
     if (JSON.stringify(state) !== before) saveState(sid, state);
     return result;
   } finally {
-    fs4.unlinkSync(marker);
-    fs4.rmdirSync(lock);
+    const released = lock + "." + token;
+    fs4.renameSync(lock, released);
+    fs4.unlinkSync(path3.join(released, token));
+    fs4.rmdirSync(released);
   }
 }
 

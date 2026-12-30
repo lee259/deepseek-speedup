@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 · 2026-12-30
+
+- Retry session lock collisions even when the previous owner has already exited. Release the directory atomically before cleaning up the owner marker.
+- Stagger retries and allow about 750 ms for contention. Hooks still skip processing on timeout.
+- Test a disappearing lock and verify all 300 updates from 12 concurrent processes. No changes to classic prompts or thresholds.
+
 ## 0.4.0 · 2026-12-30
 
 - Document single-command installation and check installation, updates and removal in an isolated Claude Code profile.

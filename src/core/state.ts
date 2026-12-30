@@ -66,7 +66,8 @@ function acquire(lock: string): string | undefined {
   // owner as an empty legacy lock. Only the creator removes its own marker.
   const token = process.pid + "-" + randomUUID();
   const staging = lock + "." + token;
-  const deadline = performance.now() + 100;
+  // Leave headroom for the host's 3s hook timeout even under contention.
+  const deadline = performance.now() + 750;
   try {
     fs.mkdirSync(staging, { mode: 0o700 });
     fs.writeFileSync(path.join(staging, token), "", { flag: "wx", mode: 0o600 });
@@ -75,12 +76,15 @@ function acquire(lock: string): string | undefined {
       if (!fs.existsSync(lock) || recover(lock)) {
         try {
           fs.renameSync(staging, lock);
-          return path.join(lock, token);
-        } catch {
-          if (!fs.existsSync(lock)) return;
+          return token;
+        } catch (error) {
+          // The winner may already have released the lock. Its current
+          // existence tells us nothing about why rename failed.
+          const code = (error as NodeJS.ErrnoException).code;
+          if (code !== "ENOTEMPTY" && code !== "EEXIST") return;
         }
       }
-      Atomics.wait(wait, 0, 0, 5);
+      Atomics.wait(wait, 0, 0, 1 + Math.floor(Math.random() * 5));
     } while (performance.now() < deadline);
   } catch {
     // Read-only temp directories must not prevent the host from running.
@@ -91,8 +95,8 @@ function acquire(lock: string): string | undefined {
 
 export function withSession<T>(sid: string, run: (state: SessionState) => T): T | undefined {
   const lock = statePathFor(sid) + ".lock";
-  const marker = acquire(lock);
-  if (!marker) return;
+  const token = acquire(lock);
+  if (!token) return;
   try {
     const state = loadState(sid);
     const before = JSON.stringify(state);
@@ -100,7 +104,11 @@ export function withSession<T>(sid: string, run: (state: SessionState) => T): T 
     if (JSON.stringify(state) !== before) saveState(sid, state);
     return result;
   } finally {
-    fs.unlinkSync(marker);
-    fs.rmdirSync(lock);
+    // Never leave an empty directory at the shared lock path: another
+    // rename could replace it before rmdir and leave us deleting a new lock.
+    const released = lock + "." + token;
+    fs.renameSync(lock, released);
+    fs.unlinkSync(path.join(released, token));
+    fs.rmdirSync(released);
   }
 }

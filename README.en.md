@@ -6,7 +6,7 @@
 
 DeepSeek Speedup is an experimental tool for coding agents that use Flash. **Claude Code** is supported today. **Codex** and other agents are planned.
 
-**v0.4.0 · Node.js ≥ 22.18 · No third-party runtime dependencies**
+**v0.4.1 · Node.js ≥ 22.18 · No third-party runtime dependencies**
 
 ## Install in one command
 
