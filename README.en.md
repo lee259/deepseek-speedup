@@ -71,4 +71,4 @@ We compared v0.4.0 classic with no plugin in local Claude Code sessions using Fl
 
 Runtime includes retries and excludes external grading and human feedback time. Both arms eventually passed all checks in these studies. **Classic needed one extra retry in each study.** The 24 read-only pairs cover eight questions repeated three times. These results do not establish a general speedup.
 
-These v0.4.0 results have not been rerun on v0.4.1. See the [evaluation report](benchmarks/README.md) for rework and missed edge cases. Recalculate the [per-task results and timing distributions](benchmarks/results.md) from [42 anonymized pairs](benchmarks/pairs.csv) with the [offline script](benchmarks/verify.py).
+See the [evaluation report](benchmarks/README.md) for rework and missed edge cases. Recalculate the [per-task results and timing distributions](benchmarks/results.md) from [42 anonymized pairs](benchmarks/pairs.csv) with the [offline script](benchmarks/verify.py).
