@@ -54,7 +54,7 @@ claude plugin install deepseek-speedup --marketplace lee259/deepseek-speedup
 
 时间包含模型补答或补改，排除外部验收和人工反馈等待。两组最终均通过这些任务的验收，但 **classic 在每批都多了一次返工**。只读问答的 24 对来自 8 道题各跑 3 轮，不能把这批结果当作通用提速承诺。
 
-[实验汇总与限制](benchmarks/README.md)也记录了旧版在公开修复题上的退化。
+这批数据来自 v0.4.0，尚未在 v0.4.1 重测。[评测报告](benchmarks/README.md)包含返工案例和验收边界，可用 [42 对匿名数据](benchmarks/pairs.csv)和[复算脚本](benchmarks/verify.py)核对[逐题结果及耗时分布](benchmarks/results.md)。
 
 ## 只试一次
 

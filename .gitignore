@@ -21,3 +21,6 @@ artifacts/
 !/benchmarks/progress.ts
 !/benchmarks/replay.ts
 !/benchmarks/shell.ts
+!/benchmarks/pairs.csv
+!/benchmarks/verify.py
+!/benchmarks/results.md
