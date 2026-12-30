@@ -5,6 +5,12 @@ on:
     branches: ["**"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      macos:
+        description: macOS runner
+        type: choice
+        default: macos-15-intel
+        options: [macos-15-intel, macos-latest]
 permissions:
   contents: read
 jobs:
@@ -15,7 +21,8 @@ jobs:
         include:
           - { os: ubuntu-latest, node: "22.18.0" }
           - { os: ubuntu-latest, node: "24" }
-          - { os: macos-latest, node: "22.18.0" }
+          - os: ${{ inputs.macos || 'macos-15-intel' }}
+            node: "22.18.0"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
