@@ -1,0 +1,10 @@
+{
+  "name": "deepseek-speedup",
+  "description": "面向日常开发中的模糊提示词，帮助 Claude Code 里的 DeepSeek Flash 减少重复探索，更快交付可验证的结果。",
+  "author": {
+    "name": "lee"
+  },
+  "license": "MIT",
+  "version": "0.4.0",
+  "hooks": "./hooks/hooks.json"
+}

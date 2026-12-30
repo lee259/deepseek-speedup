@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "deepseek-speedup",
+  "description": "面向日常开发中的模糊提示词，帮助 Claude Code 里的 DeepSeek Flash 减少重复探索，更快交付可验证的结果。",
+  "owner": {
+    "name": "lee"
+  },
+  "plugins": [
+    {
+      "name": "deepseek-speedup",
+      "description": "面向日常开发中的模糊提示词，帮助 Claude Code 里的 DeepSeek Flash 减少重复探索，更快交付可验证的结果。",
+      "source": "./plugin",
+      "version": "0.4.0",
+      "category": "productivity",
+      "tags": [
+        "deepseek",
+        "latency",
+        "hooks",
+        "efficiency"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+node_modules/
+.alma-snapshots/
+.ruff_cache/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+*.tsbuildinfo
+coverage/
+dist/
+artifacts/
+*.zip
+*.jsonl
+# Only reviewed, non-identifying benchmark material belongs in Git.
+/benchmarks/*
+!/benchmarks/README.md
+!/benchmarks/audit.ts
+!/benchmarks/exploration.ts
+!/benchmarks/progress.ts
+!/benchmarks/replay.ts
+!/benchmarks/shell.ts

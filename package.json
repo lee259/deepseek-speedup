@@ -1,0 +1,32 @@
+{
+  "name": "deepseek-speedup",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "version": "0.4.0",
+  "type": "module",
+  "description": "面向日常开发中的模糊提示词，帮助 Claude Code 里的 DeepSeek Flash 减少重复探索，更快交付可验证的结果。",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build:hook": "node scripts/build-hook.mjs",
+    "test": "node --test test/*.test.ts",
+    "check:hook": "node scripts/build-hook.mjs --check",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "biome lint --diagnostic-level=warn --error-on-warnings .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "test:source": "node scripts/test-source.mjs",
+    "check:plugin": "node scripts/check-plugin.mjs",
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run check:hook && pnpm run check:plugin && pnpm test && pnpm run test:source",
+    "check:install": "node scripts/check-install.mjs",
+    "package:plugin": "pnpm run check:hook && node scripts/package-plugin.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.3.11",
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.0",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT"
+}
